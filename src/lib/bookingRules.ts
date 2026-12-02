@@ -121,7 +121,10 @@ export function validateBookingRequest(request: BookingRequest, currentTime: num
     if (endMins <= startMins) {
       errors.push({ field: 'end', message: 'End time must be after start time.' });
     } else if (endMins - startMins > MAX_BOOKING_DURATION) {
-      errors.push({ field: 'end', message: `Bookings cannot exceed ${MAX_BOOKING_DURATION / 60} hours (${MAX_BOOKING_DURATION} minutes).` });
+      errors.push({
+        field: 'end',
+        message: `Booking duration must be ${MAX_BOOKING_DURATION} minutes or less. Please choose a shorter time slot.`
+      });
     }
   }
 

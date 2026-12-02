@@ -44,7 +44,7 @@ const MSG = {
   startCurrent: 'Start time must be after the current time (08:30).',
   endRange: 'End time must be between 00:00 and 24:00.',
   endBeforeStart: 'End time must be after start time.',
-  tooLong: 'Bookings cannot exceed 2 hours (120 minutes).',
+  tooLong: 'Booking duration must be 120 minutes or less. Please choose a shorter time slot.',
 };
 
 describe('time conversion', () => {
