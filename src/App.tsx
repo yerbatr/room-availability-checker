@@ -16,8 +16,13 @@ import {
   type ExplanationResult,
 } from '@/lib/explanationAdapter';
 import { EQUIPMENT_OPTIONS, ROOMS, type EquipmentItem } from '@/data/rooms';
-import { filterRooms, keepSelectedRoomId, parseAttendees } from '@/lib/roomFilters';
-import { canShowExplanation, findExplanationConflict, createRequestTokenTracker } from '@/lib/checkFlow';
+import { filterRoomsForAttendeeInput, keepSelectedRoomId, parseAttendees } from '@/lib/roomFilters';
+import {
+  canShowExplanation,
+  findExplanationConflict,
+  createRequestTokenTracker,
+  resetCheckStateAfterFilterChange,
+} from '@/lib/checkFlow';
 import { DayTimeline } from '@/components/DayTimeline';
 import { EmptyState } from '@/components/EmptyState';
 import { FieldError } from '@/components/FieldError';
@@ -41,7 +46,7 @@ export default function App() {
   const explanationTokens = useRef(createRequestTokenTracker());
 
   const attendees = parseAttendees(attendeesInput);
-  const visibleRooms = filterRooms(ROOMS, { attendees: attendees.value, equipment: requiredEquipment });
+  const visibleRooms = filterRoomsForAttendeeInput(ROOMS, attendeesInput, requiredEquipment);
   const selectedRoom = visibleRooms.find(r => r.id === selectedRoomId) ?? null;
 
   const startMinutes = startTime ? timeToMinutes(startTime) : null;
@@ -115,11 +120,11 @@ export default function App() {
   const endError = errors.find(e => e.field === 'end')?.message ?? null;
 
   function applyFilters(nextAttendees: string, nextEquipment: EquipmentItem[]) {
-    const nextVisible = filterRooms(ROOMS, {
-      attendees: parseAttendees(nextAttendees).value,
-      equipment: nextEquipment,
-    });
+    const nextVisible = filterRoomsForAttendeeInput(ROOMS, nextAttendees, nextEquipment);
+    const nextCheckState = resetCheckStateAfterFilterChange({ checked, errors });
     setSelectedRoomId(keepSelectedRoomId(selectedRoomId, nextVisible));
+    setChecked(nextCheckState.checked);
+    setErrors(nextCheckState.errors);
     clearExplanation();
     setAttendeesInput(nextAttendees);
     setRequiredEquipment(nextEquipment);
@@ -204,11 +209,12 @@ export default function App() {
 
             {/* Room selector */}
             <div>
-              <label className={FIELD_LABEL_CLASS}>
+              <label htmlFor="room-select" className={FIELD_LABEL_CLASS}>
                 Room
               </label>
               <div className="relative">
                 <select
+                  id="room-select"
                   value={selectedRoomId}
                   disabled={visibleRooms.length === 0}
                   onChange={e => { setSelectedRoomId(e.target.value); setErrors([]); clearExplanation(); }}
@@ -229,10 +235,11 @@ export default function App() {
             {/* Time inputs */}
             <div className="grid grid-cols-2 gap-3 min-w-0">
               <div className="min-w-0">
-                <label className={FIELD_LABEL_CLASS}>
+                <label htmlFor="start-time" className={FIELD_LABEL_CLASS}>
                   Start Time
                 </label>
                 <input
+                  id="start-time"
                   type="time"
                   value={startTime}
                   onChange={e => { setStartTime(e.target.value); setChecked(false); setErrors([]); clearExplanation(); }}
@@ -241,10 +248,11 @@ export default function App() {
                 {startError && <FieldError message={startError} />}
               </div>
               <div className="min-w-0">
-                <label className={FIELD_LABEL_CLASS}>
+                <label htmlFor="end-time" className={FIELD_LABEL_CLASS}>
                   End Time
                 </label>
                 <input
+                  id="end-time"
                   type="time"
                   value={endTime}
                   onChange={e => { setEndTime(e.target.value); setChecked(false); setErrors([]); clearExplanation(); }}

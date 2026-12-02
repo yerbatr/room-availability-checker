@@ -18,6 +18,17 @@ export function filterRooms<T extends FilterableRoom>(rooms: T[], filters: RoomF
   );
 }
 
+export function filterRoomsForAttendeeInput<T extends FilterableRoom>(
+  rooms: T[],
+  attendeesInput: string,
+  equipment: EquipmentItem[]
+): T[] {
+  const attendees = parseAttendees(attendeesInput);
+  if (attendees.error) return [];
+
+  return filterRooms(rooms, { attendees: attendees.value, equipment });
+}
+
 export function keepSelectedRoomId(selectedRoomId: string, visibleRooms: { id: string }[]): string {
   return visibleRooms.some(room => room.id === selectedRoomId) ? selectedRoomId : '';
 }

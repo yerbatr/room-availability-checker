@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ROOMS } from '@/data/rooms';
 import { evaluateAvailability } from '@/lib/bookingRules';
-import { filterRooms, keepSelectedRoomId, parseAttendees } from '@/lib/roomFilters';
+import { filterRooms, filterRoomsForAttendeeInput, keepSelectedRoomId, parseAttendees } from '@/lib/roomFilters';
 
 const NO_FILTERS = { attendees: null, equipment: [] };
 
@@ -46,6 +46,22 @@ describe('filterRooms', () => {
     const snapshot = structuredClone(ROOMS);
     filterRooms(ROOMS, { attendees: 50, equipment: ['Projector'] });
     expect(ROOMS).toEqual(snapshot);
+  });
+});
+
+describe('filterRoomsForAttendeeInput', () => {
+  it('shows no rooms when the attendee input is invalid', () => {
+    for (const input of ['0', '2.5']) {
+      expect(filterRoomsForAttendeeInput(ROOMS, input, [])).toEqual([]);
+    }
+  });
+
+  it('keeps valid capacity and equipment filters', () => {
+    expect(idsOf(filterRoomsForAttendeeInput(ROOMS, '20', ['Sound System']))).toEqual(['LT101', 'STU1']);
+  });
+
+  it('treats an empty attendee input as no capacity filter', () => {
+    expect(filterRoomsForAttendeeInput(ROOMS, '', []).map(room => room.id)).toHaveLength(ROOMS.length);
   });
 });
 

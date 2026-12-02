@@ -3,6 +3,7 @@ import {
   canShowExplanation,
   createRequestTokenTracker,
   findExplanationConflict,
+  resetCheckStateAfterFilterChange,
 } from '@/lib/checkFlow';
 import type { RoomSchedule } from '@/lib/bookingRules';
 
@@ -14,6 +15,15 @@ const room: RoomSchedule = {
     { start: 660, end: 780, label: 'MATH202 Calculus' },
   ],
 };
+
+describe('resetCheckStateAfterFilterChange', () => {
+  it('clears a previous availability check and its validation errors', () => {
+    expect(resetCheckStateAfterFilterChange({
+      checked: true,
+      errors: [{ field: 'start', message: 'Start time is required.' }],
+    })).toEqual({ checked: false, errors: [] });
+  });
+});
 
 describe('canShowExplanation (C-1 regression: Explain button after failed validation)', () => {
   it('shows the button when validation failed, even though no result exists', () => {

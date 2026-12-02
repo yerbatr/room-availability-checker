@@ -3,7 +3,17 @@ import {
   type AvailabilityResult,
   type Booking,
   type RoomSchedule,
+  type ValidationError,
 } from '@/lib/bookingRules';
+
+export interface AvailabilityCheckUiState {
+  checked: boolean;
+  errors: ValidationError[];
+}
+
+export function resetCheckStateAfterFilterChange(state: AvailabilityCheckUiState): AvailabilityCheckUiState {
+  return { ...state, checked: false, errors: [] };
+}
 
 /**
  * Explain-button gate. The button appears after any check attempt:
