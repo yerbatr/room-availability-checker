@@ -15,6 +15,10 @@ export function resetCheckStateAfterFilterChange(state: AvailabilityCheckUiState
   return { ...state, checked: false, errors: [] };
 }
 
+export function canEvaluateAvailability(checked: boolean, validationErrorCount: number): boolean {
+  return checked && validationErrorCount === 0;
+}
+
 /**
  * Explain-button gate. The button appears after any check attempt:
  * when a result exists, or when validation failed (INVALID_REQUEST path).

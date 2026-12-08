@@ -18,6 +18,7 @@ import {
 import { EQUIPMENT_OPTIONS, ROOMS, type EquipmentItem } from '@/data/rooms';
 import { filterRoomsForAttendeeInput, keepSelectedRoomId, parseAttendees } from '@/lib/roomFilters';
 import {
+  canEvaluateAvailability,
   canShowExplanation,
   findExplanationConflict,
   createRequestTokenTracker,
@@ -55,7 +56,7 @@ export default function App() {
     ? getDurationHint(startMinutes, endMinutes)
     : null;
 
-  const outcome = checked && selectedRoom && startMinutes !== null && endMinutes !== null
+  const outcome = canEvaluateAvailability(checked, errors.length) && selectedRoom && startMinutes !== null && endMinutes !== null
     ? evaluateAvailability(selectedRoom, { start: startMinutes, end: endMinutes })
     : null;
 
@@ -217,7 +218,14 @@ export default function App() {
                   id="room-select"
                   value={selectedRoomId}
                   disabled={visibleRooms.length === 0}
-                  onChange={e => { setSelectedRoomId(e.target.value); setErrors([]); clearExplanation(); }}
+                  onChange={e => {
+                    const roomId = e.target.value;
+                    setSelectedRoomId(roomId);
+                    setErrors(checked
+                      ? validateBookingRequest({ roomSelected: Boolean(roomId), startTime, endTime }, CURRENT_TIME)
+                      : []);
+                    clearExplanation();
+                  }}
                   className={`${fieldInputClass(Boolean(roomError))} appearance-none pr-8`}
                 >
                   <option value="">{visibleRooms.length === 0 ? '-- No matching rooms --' : '-- Select a room --'}</option>

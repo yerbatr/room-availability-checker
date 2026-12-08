@@ -243,6 +243,18 @@ describe('validateBookingRequest', () => {
       { field: 'end', message: MSG.tooLong },
     ]);
   });
+  it('does not modify the original booking request when validation fails', () => {
+  const request = {
+    ...validRequest,
+    endTime: '11:01',
+  };
+
+  const originalRequest = { ...request };
+
+  validateBookingRequest(request, CURRENT_TIME);
+
+  expect(request).toEqual(originalRequest);
+});
 
   it('reports only the start-time error when the start is too early', () => {
     expect(validateBookingRequest({ ...validRequest, startTime: '08:00', endTime: '09:00' }, CURRENT_TIME)).toEqual([

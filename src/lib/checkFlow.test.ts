@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canEvaluateAvailability,
   canShowExplanation,
   createRequestTokenTracker,
   findExplanationConflict,
@@ -15,6 +16,14 @@ const room: RoomSchedule = {
     { start: 660, end: 780, label: 'MATH202 Calculus' },
   ],
 };
+
+describe('canEvaluateAvailability', () => {
+  it('only evaluates a checked request when validation has no errors', () => {
+    expect(canEvaluateAvailability(true, 0)).toBe(true);
+    expect(canEvaluateAvailability(true, 1)).toBe(false);
+    expect(canEvaluateAvailability(false, 0)).toBe(false);
+  });
+});
 
 describe('resetCheckStateAfterFilterChange', () => {
   it('clears a previous availability check and its validation errors', () => {
