@@ -15,9 +15,16 @@ export function DayTimeline({
 }) {
   const DAY_START = 7 * 60;  // 07:00
   const DAY_END = 22 * 60;   // 22:00
-  const SPAN = DAY_END - DAY_START;
+  const hasCheckedInterval = checkStart !== null && checkEnd !== null && checkResult !== null;
+  const displayStart = hasCheckedInterval
+    ? Math.min(DAY_START, Math.floor(checkStart / 60) * 60)
+    : DAY_START;
+  const displayEnd = hasCheckedInterval
+    ? Math.max(DAY_END, Math.ceil(checkEnd / 60) * 60)
+    : DAY_END;
+  const SPAN = displayEnd - displayStart;
 
-  const toPercent = (m: number) => Math.max(0, Math.min(100, ((m - DAY_START) / SPAN) * 100));
+  const toPercent = (m: number) => Math.max(0, Math.min(100, ((m - displayStart) / SPAN) * 100));
 
   const labelTransform = (m: number) => {
     const pct = toPercent(m);
@@ -27,7 +34,7 @@ export function DayTimeline({
   };
 
   const hourMarkers: number[] = [];
-  for (let h = 7; h <= 22; h++) hourMarkers.push(h * 60);
+  for (let h = displayStart / 60; h <= displayEnd / 60; h++) hourMarkers.push(h * 60);
 
   return (
     <div className="relative overflow-hidden">
@@ -71,7 +78,7 @@ export function DayTimeline({
         )}
 
         {/* Current time line */}
-        {currentTime >= DAY_START && currentTime <= DAY_END && (
+        {currentTime >= displayStart && currentTime <= displayEnd && (
           <div
             className="absolute top-0 h-full w-0.5 bg-amber-500 z-10"
             style={{ left: `${toPercent(currentTime)}%` }}
