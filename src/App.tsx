@@ -262,10 +262,25 @@ export default function App() {
                 <input
                   id="end-time"
                   type="time"
-                  value={endTime}
+                  value={endTime === '24:00' ? '' : endTime}
+                  disabled={endTime === '24:00'}
                   onChange={e => { setEndTime(e.target.value); setChecked(false); setErrors([]); clearExplanation(); }}
                   className={fieldInputClass(Boolean(endError))}
                 />
+                <button
+                  type="button"
+                  aria-label="Use 24:00 as the end time"
+                  aria-pressed={endTime === '24:00'}
+                  onClick={() => {
+                    setEndTime(endTime === '24:00' ? '' : '24:00');
+                    setChecked(false);
+                    setErrors([]);
+                    clearExplanation();
+                  }}
+                  className={`mt-1.5 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${endTime === '24:00' ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700'}`}
+                >
+                  {endTime === '24:00' ? 'End of day (24:00)' : 'Set to 24:00'}
+                </button>
                 {endError && <FieldError message={endError} />}
               </div>
             </div>
