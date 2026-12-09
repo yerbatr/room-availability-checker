@@ -10,6 +10,7 @@ import {
   type ValidationError,
 } from '@/lib/bookingRules';
 import {
+  createInvalidRequestInput,
   EXPLANATION_FALLBACK_MESSAGE,
   generateExplanation,
   type ExplanationInput,
@@ -65,13 +66,8 @@ export default function App() {
   }
 
   function buildExplanationInput(): ExplanationInput {
-    if (!selectedRoom || startMinutes === null || endMinutes === null) {
-      return {
-        roomId: selectedRoom?.id,
-        roomName: selectedRoom?.name,
-        status: 'unavailable',
-        validationErrors: errors.map(e => ({ field: e.field, message: e.message })),
-      };
+    if (errors.length > 0 || !selectedRoom || startMinutes === null || endMinutes === null) {
+      return createInvalidRequestInput(errors, selectedRoom);
     }
 
     const conflict = outcome?.status === 'unavailable' && !selectedRoom.blocked

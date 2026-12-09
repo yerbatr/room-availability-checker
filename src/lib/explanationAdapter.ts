@@ -1,4 +1,4 @@
-import { minutesToTime } from '@/lib/bookingRules';
+import { minutesToTime, type ValidationError } from '@/lib/bookingRules';
 import { SYSTEM_INSTRUCTION } from '@/lib/explanationPrompts';
 
 export type ExplanationReasonCode =
@@ -60,6 +60,18 @@ export const EXPLANATION_FALLBACK_MESSAGE =
   'The explanation service is temporarily unavailable. The availability result shown above remains accurate.';
 
 const DEFAULT_DELAY_MS = 250;
+
+export function createInvalidRequestInput(
+  validationErrors: ValidationError[],
+  room: { id: string; name: string } | null
+): ExplanationInput {
+  return {
+    roomId: room?.id,
+    roomName: room?.name,
+    status: 'unavailable',
+    validationErrors: validationErrors.map(({ field, message }) => ({ field, message })),
+  };
+}
 
 export function classifyReason(input: ExplanationInput): ExplanationReasonCode {
   if (Array.isArray(input.validationErrors) && input.validationErrors.length > 0) {

@@ -3,6 +3,7 @@ import {
   EXPLANATION_FALLBACK_MESSAGE,
   buildExplanationContext,
   classifyReason,
+  createInvalidRequestInput,
   generateExplanation,
   type ExplanationInput,
 } from '@/lib/explanationAdapter';
@@ -82,6 +83,17 @@ describe('blocked room explanation', () => {
 });
 
 describe('invalid request explanation', () => {
+  it('keeps validation errors when a room and parseable times are present', async () => {
+    const input = createInvalidRequestInput(
+      [{ field: 'end', message: 'Booking duration must be 120 minutes or less.' }],
+      { id: 'CR305', name: 'Conference Room 305' }
+    );
+    const result = await generateExplanation(input, 0);
+
+    expect(result.reasonCode).toBe('INVALID_REQUEST');
+    expect(result.explanation).toContain('Booking duration must be 120 minutes or less.');
+  });
+
   it('describes the validation errors', async () => {
     const result = await generateExplanation(
       {
