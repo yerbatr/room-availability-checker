@@ -10,12 +10,12 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon, title, description, action }: EmptyStateProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-10 flex flex-col items-center justify-center text-center min-h-64">
-      <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-        <Icon className="w-7 h-7 text-slate-400" />
+    <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-stone-100">
+        <Icon className="h-6 w-6 text-stone-500" />
       </div>
-      <p className="text-slate-600 font-medium text-sm">{title}</p>
-      <p className="text-slate-400 text-xs mt-1">{description}</p>
+      <p className="text-base font-medium text-stone-800">{title}</p>
+      <p className="mt-2 max-w-sm text-sm leading-5 text-stone-600">{description}</p>
       {action}
     </div>
   );

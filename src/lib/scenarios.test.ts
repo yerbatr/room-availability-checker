@@ -221,7 +221,7 @@ describe('Task 05 — failure and edge cases', () => {
 
       expect(explanationError).toBe(EXPLANATION_FALLBACK_MESSAGE);
       expect(deterministicResult.status).toBe('available');
-      expect(deterministicResult.message).toContain("you're good to go");
+      expect(deterministicResult.message).toContain('is available from');
     });
   });
 });

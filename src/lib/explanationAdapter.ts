@@ -137,7 +137,7 @@ function buildExplanation(input: ExplanationInput, reasonCode: ExplanationReason
       const name = roomDisplayName(input);
       const interval = formatInterval(input.startMinutes, input.endMinutes);
       return interval !== null
-        ? `${name} is available ${interval}. You can go ahead and book this slot.`
+        ? `${name} is available ${interval}.`
         : `${name} is available for the requested time.`;
     }
     case 'BOOKING_CONFLICT':

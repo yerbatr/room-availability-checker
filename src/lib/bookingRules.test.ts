@@ -310,14 +310,14 @@ describe('evaluateAvailability', () => {
   it('treats an interval that touches a booking endpoint as available', () => {
     expect(evaluateAvailability(openRoom, { start: 600, end: 660 })).toEqual({
       status: 'available',
-      message: 'Seminar Room 204 is free from 10:00 to 11:00 \u2014 you\'re good to go!',
+      message: 'Seminar Room 204 is available from 10:00 to 11:00',
     });
   });
 
   it('reports a free interval as available with room name and times', () => {
     expect(evaluateAvailability(openRoom, { start: 840, end: 900 })).toEqual({
       status: 'available',
-      message: 'Seminar Room 204 is free from 14:00 to 15:00 \u2014 you\'re good to go!',
+      message: 'Seminar Room 204 is available from 14:00 to 15:00',
     });
   });
 });

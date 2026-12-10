@@ -6,22 +6,22 @@ export function ResultBanner({ status, message }: { status: AvailabilityResult['
 
   return (
     <div
-      className={`rounded-xl p-4 flex items-start gap-3 ${
+      className={`flex items-start gap-3 rounded-xl border p-4 ${
         available
-          ? 'bg-emerald-50 border border-emerald-200'
-          : 'bg-red-50 border border-red-200'
+          ? 'border-emerald-200 bg-emerald-50'
+          : 'border-red-200 bg-red-50'
       }`}
     >
       {available ? (
-        <CheckCircle className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+        <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-700" />
       ) : (
-        <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+        <XCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-red-700" />
       )}
       <div>
-        <p className={`text-sm font-bold ${available ? 'text-emerald-800' : 'text-red-800'}`}>
+        <p className={`text-sm font-medium ${available ? 'text-emerald-900' : 'text-red-900'}`}>
           {available ? 'Available' : 'Unavailable'}
         </p>
-        <p className={`text-xs mt-0.5 leading-relaxed ${available ? 'text-emerald-700' : 'text-red-700'}`}>
+        <p className={`mt-1 text-sm leading-5 ${available ? 'text-emerald-800' : 'text-red-800'}`}>
           {message}
         </p>
       </div>

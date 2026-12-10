@@ -16,11 +16,11 @@ describe('App form labels', () => {
   });
 
   it('associates the Start Time label with its input', () => {
-    expectLabeledControl('Start Time', 'start-time', 'input');
+    expectLabeledControl('Start time', 'start-time', 'input');
   });
 
   it('associates the End Time label with its input', () => {
-    expectLabeledControl('End Time', 'end-time', 'input');
+    expectLabeledControl('End time', 'end-time', 'input');
   });
 
   it('offers an explicit end-of-day choice for 24:00', () => {

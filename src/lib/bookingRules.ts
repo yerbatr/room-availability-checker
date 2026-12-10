@@ -150,6 +150,6 @@ export function evaluateAvailability(room: RoomSchedule, range: TimeRange): Avai
 
   return {
     status: 'available',
-    message: `${room.name} is free from ${minutesToTime(range.start)} to ${minutesToTime(range.end)} — you're good to go!`,
+    message: `${room.name} is available from ${minutesToTime(range.start)} to ${minutesToTime(range.end)}`,
   };
 }

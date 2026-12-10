@@ -39,11 +39,11 @@ export function DayTimeline({
   return (
     <div className="relative overflow-hidden">
       {/* Hour labels */}
-      <div className="relative h-5 mb-1">
+      <div className="relative mb-2 h-5">
         {hourMarkers.filter((_, i) => i % 2 === 0).map(m => (
           <span
             key={m}
-            className={`absolute text-[10px] text-slate-400 ${labelTransform(m)}`}
+            className={`absolute font-mono text-[11px] tabular-nums text-stone-500 ${labelTransform(m)}`}
             style={{ left: `${toPercent(m)}%` }}
           >
             {minutesToTime(m)}
@@ -52,13 +52,13 @@ export function DayTimeline({
       </div>
 
       {/* Bar */}
-      <div className="relative h-10 bg-slate-100 rounded-lg overflow-hidden">
+      <div className="relative h-12 overflow-hidden rounded-lg bg-stone-100">
         {/* Existing bookings */}
         {bookings.map((b, i) => (
           <div
             key={i}
             title={`${b.label}: ${minutesToTime(b.start)}–${minutesToTime(b.end)}`}
-            className="absolute top-0 h-full bg-blue-400 opacity-90 rounded-sm overflow-hidden"
+            className="absolute top-0 h-full overflow-hidden rounded-sm bg-blue-500/80"
             style={{
               left: `${toPercent(b.start)}%`,
               width: `${toPercent(b.end) - toPercent(b.start)}%`,
@@ -69,7 +69,7 @@ export function DayTimeline({
         {/* Checked interval */}
         {checkStart !== null && checkEnd !== null && checkResult && (
           <div
-            className={`absolute top-0 h-full opacity-80 ${checkResult === 'available' ? 'bg-emerald-400' : 'bg-red-400'}`}
+            className={`absolute top-0 h-full opacity-90 ${checkResult === 'available' ? 'bg-emerald-500' : 'bg-red-500'}`}
             style={{
               left: `${toPercent(checkStart)}%`,
               width: `${toPercent(checkEnd) - toPercent(checkStart)}%`,
@@ -80,18 +80,18 @@ export function DayTimeline({
         {/* Current time line */}
         {currentTime >= displayStart && currentTime <= displayEnd && (
           <div
-            className="absolute top-0 h-full w-0.5 bg-amber-500 z-10"
+            className="absolute top-0 z-10 h-full w-0.5 bg-amber-600"
             style={{ left: `${toPercent(currentTime)}%` }}
           />
         )}
       </div>
 
       {/* Bottom labels */}
-      <div className="relative h-5 mt-1">
+      <div className="relative mt-2 h-5">
         {hourMarkers.filter((_, i) => i % 2 === 1).map(m => (
           <span
             key={m}
-            className={`absolute text-[10px] text-slate-400 ${labelTransform(m)}`}
+            className={`absolute font-mono text-[11px] tabular-nums text-stone-500 ${labelTransform(m)}`}
             style={{ left: `${toPercent(m)}%` }}
           >
             {minutesToTime(m)}
